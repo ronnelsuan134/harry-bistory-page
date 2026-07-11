@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Private one-page website concept for Harry’s Bistro in Legazpi Village, Makati."
+  />
+  <title>Harry’s Bistro — Private Website Concept</title>
+
+  <!-- Tailwind CSS CDN for this static prototype -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: "hsl(var(--background))",
+            foreground: "hsl(var(--foreground))",
+            card: "hsl(var(--card))",
+            "card-foreground": "hsl(var(--card-foreground))",
+            primary: "hsl(var(--primary))",
+            "primary-foreground": "hsl(var(--primary-foreground))",
+            secondary: "hsl(var(--secondary))",
+            "secondary-foreground": "hsl(var(--secondary-foreground))",
+            muted: "hsl(var(--muted))",
+            "muted-foreground": "hsl(var(--muted-foreground))",
+            accent: "hsl(var(--accent))",
+            "accent-foreground": "hsl(var(--accent-foreground))",
+            border: "hsl(var(--border))",
+            ring: "hsl(var(--ring))",
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', "Georgia", "serif"],
+            sans: ['"Manrope"', "Arial", "sans-serif"],
+          },
+          boxShadow: {
+            soft: "0 24px 64px rgba(39, 30, 23, 0.12)",
+            warm: "0 14px 34px rgba(110, 77, 40, 0.16)",
+          },
+          keyframes: {
+            "fade-up": {
+              "0%": { opacity: "0", transform: "translateY(20px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" }
+            }
+          },
+          animation: {
+            "fade-up": "fade-up .8s ease-out both"
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --background: 40 52% 97%;
+      --foreground: 30 14% 18%;
+      --card: 42 44% 99%;
+      --card-foreground: 30 14% 18%;
+      --primary: 351 30% 25%;
+      --primary-foreground: 42 52% 96%;
+      --secondary: 39 32% 91%;
+      --secondary-foreground: 30 14% 18%;
+      --muted: 38 25% 93%;
+      --muted-foreground: 31 10% 42%;
+      --accent: 43 46% 52%;
+      --accent-foreground: 30 20% 16%;
+      --border: 36 21% 83%;
+      --ring: 43 46% 52%;
+    }
+
+    * { border-color: hsl(var(--border)); }
+
+    body {
+      background:
+        radial-gradient(circle at 8% 5%, rgba(176, 143, 75, .10), transparent 24rem),
+        radial-gradient(circle at 94% 18%, rgba(88, 98, 59, .08), transparent 22rem),
+        hsl(var(--background));
+      color: hsl(var(--foreground));
+    }
+
+    .section-kicker {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      font-weight: 800;
+      color: hsl(var(--primary));
+    }
+
+    .shadcn-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      height: 3rem;
+      padding: 0 1.25rem;
+      border-radius: .75rem;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+      outline: none;
+    }
+
+    .shadcn-button:hover { transform: translateY(-2px); }
+
+    .shadcn-button:focus-visible {
+      box-shadow: 0 0 0 4px hsla(var(--ring) / .22);
+    }
+
+    .button-primary {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      box-shadow: 0 14px 30px rgba(91, 45, 52, .18);
+    }
+
+    .button-primary:hover { background: #54272f; }
+
+    .button-secondary {
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.12);
+      color: white;
+      backdrop-filter: blur(14px);
+    }
+
+    .button-outline {
+      border: 1px solid hsl(var(--border));
+      background: transparent;
+      color: hsl(var(--foreground));
+    }
+
+    .button-outline:hover { background: hsl(var(--secondary)); }
+
+    .card {
+      border: 1px solid hsl(var(--border));
+      border-radius: 1.25rem;
+      background: hsl(var(--card));
+      color: hsl(var(--card-foreground));
+    }
+
+    .input {
+      width: 100%;
+      min-height: 2.75rem;
+      border: 1px solid hsl(var(--border));
+      border-radius: .7rem;
+      background: white;
+      padding: .75rem .9rem;
+      font-size: .92rem;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: hsl(var(--ring));
+      box-shadow: 0 0 0 3px hsla(var(--ring) / .14);
+    }
+
+    .label {
+      display: block;
+      margin-bottom: .45rem;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .08;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(255,255,255,.7) .6px, transparent .6px);
+      background-size: 5px 5px;
+      mix-blend-mode: soft-light;
+    }
+
+    dialog::backdrop {
+      background: rgba(20, 16, 13, .68);
+      backdrop-filter: blur(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+  <div class="bg-primary px-4 py-2 text-center text-[11px] font-bold tracking-[0.16em] text-primary-foreground uppercase">
+    Private website concept prepared for presentation purposes. Not the official Harry’s Bistro website.
+  </div>
+
+  <header class="sticky top-0 z-50 border-b bg-background/88 backdrop-blur-xl">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="Harry’s Bistro home">
+        <img
+          src="./assets/harrys-bistro-logo.png"
+          alt="Harry’s Bistro logo"
+          class="h-14 w-14 rounded-full border bg-white object-cover shadow-sm"
+        />
+        <div class="hidden sm:block">
+          <p class="font-display text-2xl font-semibold leading-none tracking-wide">Harry’s Bistro</p>
+          <p class="mt-1 text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase">Cocktail Bar &amp; Restaurant</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex" aria-label="Primary navigation">
+        <a href="#about" class="transition hover:text-primary">About</a>
+        <a href="#menu" class="transition hover:text-primary">Menu</a>
+        <a href="#harrys-hour" class="transition hover:text-primary">Harry’s Hour</a>
+        <a href="#private-dining" class="transition hover:text-primary">Private Dining</a>
+        <a href="#visit" class="transition hover:text-primary">Visit</a>
+      </nav>
+
+      <div class="hidden sm:block">
+        <a href="#reservation" class="shadcn-button button-primary">
+          Reserve a Table
+        </a>
+      </div>
+
+      <button
+        id="menuButton"
+        class="grid h-11 w-11 place-items-center rounded-xl border bg-card lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t bg-background px-5 py-5 lg:hidden">
+      <div class="grid gap-1 text-sm font-semibold">
+        <a href="#about" class="rounded-lg px-3 py-3 hover:bg-muted">About</a>
+        <a href="#menu" class="rounded-lg px-3 py-3 hover:bg-muted">Menu</a>
+        <a href="#harrys-hour" class="rounded-lg px-3 py-3 hover:bg-muted">Harry’s Hour</a>
+        <a href="#private-dining" class="rounded-lg px-3 py-3 hover:bg-muted">Private Dining</a>
+        <a href="#visit" class="rounded-lg px-3 py-3 hover:bg-muted">Visit</a>
+        <a href="#reservation" class="shadcn-button button-primary mt-3">Reserve a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="grain relative isolate overflow-hidden">
+      <div class="absolute inset-0">
+        <div
+          class="h-full w-full bg-cover bg-center"
+          style="background-image:
+            linear-gradient(90deg, rgba(35,28,23,.84) 0%, rgba(35,28,23,.58) 47%, rgba(35,28,23,.18) 100%),
+            url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=86');"
+          role="img"
+          aria-label="Editorial restaurant dining placeholder"
+        ></div>
+      </div>
+
+      <div class="relative mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.12fr_.88fr]">
+        <div class="animate-fade-up text-white">
+          <div class="mb-6 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold tracking-[0.18em] uppercase backdrop-blur-md">
+            <span class="h-2 w-2 rounded-full bg-[#d1ad62]"></span>
+            Legazpi Village, Makati
+          </div>
+
+          <h1 class="font-display text-6xl font-medium leading-[.92] sm:text-7xl lg:text-[6.6rem]">
+            Familiar dishes.<br />
+            <span class="italic text-[#eadbb8]">Thoughtfully done.</span>
+          </h1>
+
+          <p class="mt-7 max-w-2xl text-base leading-8 text-white/84 sm:text-lg">
+            A warm neighborhood bistro in Legazpi Village serving classic comfort dishes,
+            cocktails, and relaxed dining from lunch through evening.
+          </p>
+
+          <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href="#reservation" class="shadcn-button bg-[#f6efe3] text-[#3d2b2c] shadow-warm hover:bg-white">
+              Reserve a Table
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#menu" class="shadcn-button button-secondary">
+              Explore the Menu
+            </a>
+          </div>
+
+          <div class="mt-12 grid max-w-3xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+              <p class="text-[10px] font-bold tracking-[.15em] text-white/60 uppercase">Location</p>
+              <p class="mt-2 text-sm font-semibold">Legazpi Village</p>
+            </div>
+            <div class="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+              <p class="text-[10px] font-bold tracking-[.15em] text-white/60 uppercase">Service</p>
+              <p class="mt-2 text-sm font-semibold">Lunch &amp; Dinner</p>
+            </div>
+            <div class="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+              <p class="text-[10px] font-bold tracking-[.15em] text-white/60 uppercase">Open</p>
+              <p class="mt-2 text-sm font-semibold">Monday–Saturday</p>
+            </div>
+            <div class="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+              <p class="text-[10px] font-bold tracking-[.15em] text-white/60 uppercase">Reservations</p>
+              <a href="tel:+639624200449" class="mt-2 block text-sm font-semibold hover:underline">+63 962 420 0449</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hidden lg:block">
+          <div class="ml-auto max-w-md rounded-[1.6rem] border border-white/15 bg-white/10 p-6 shadow-soft backdrop-blur-xl">
+            <div class="rounded-[1.2rem] bg-[#f6f0e5] p-7">
+              <img
+                src="./assets/harrys-bistro-logo.png"
+                alt="Harry’s Bistro logo"
+                class="mx-auto aspect-square w-full max-w-[21rem] rounded-full object-cover"
+              />
+            </div>
+            <div class="mt-5 rounded-xl border border-white/12 bg-white/8 p-5 text-white">
+              <p class="text-[10px] font-bold tracking-[.16em] text-white/60 uppercase">Prototype note</p>
+              <p class="mt-3 text-sm leading-7 text-white/75">
+                Menu items, operating hours, Harry’s Hour details, and private dining capacity
+                are provisional and must be confirmed before publication.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+        <div class="reveal">
+          <p class="section-kicker">A bistro made for returning</p>
+          <h2 class="mt-5 max-w-xl font-display text-5xl font-medium leading-none sm:text-6xl">
+            Classic comfort, thoughtfully served.
+          </h2>
+        </div>
+
+        <div class="reveal lg:pl-10">
+          <p class="text-lg leading-9 text-muted-foreground">
+            Harry’s Bistro brings together familiar flavors, polished cooking, and a relaxed
+            dining room designed for long lunches, easy dinners, and drinks shared with good company.
+          </p>
+
+          <div class="mt-10 grid gap-4 sm:grid-cols-2">
+            <div class="card p-6">
+              <i data-lucide="utensils" class="h-5 w-5 text-primary"></i>
+              <p class="mt-5 font-display text-2xl">Comfort-driven menu</p>
+              <p class="mt-2 text-sm leading-7 text-muted-foreground">Familiar dishes presented with thoughtful execution.</p>
+            </div>
+            <div class="card p-6">
+              <i data-lucide="wine" class="h-5 w-5 text-primary"></i>
+              <p class="mt-5 font-display text-2xl">Lunch, dinner &amp; cocktails</p>
+              <p class="mt-2 text-sm leading-7 text-muted-foreground">A relaxed setting that moves naturally from daytime dining to evening drinks.</p>
+            </div>
+            <div class="card p-6">
+              <i data-lucide="sofa" class="h-5 w-5 text-primary"></i>
+              <p class="mt-5 font-display text-2xl">Neighborhood atmosphere</p>
+              <p class="mt-2 text-sm leading-7 text-muted-foreground">Warm, polished, and welcoming without feeling overly formal.</p>
+            </div>
+            <div class="card p-6">
+              <i data-lucide="users" class="h-5 w-5 text-primary"></i>
+              <p class="mt-5 font-display text-2xl">Private dining</p>
+              <p class="mt-2 text-sm leading-7 text-muted-foreground">An intimate option for business dinners and small celebrations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="bg-[#eee7dc] py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="section-kicker">From the kitchen</p>
+            <h2 class="mt-5 max-w-3xl font-display text-5xl font-medium leading-none sm:text-6xl">
+              Familiar favorites, presented with bistro character.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-7 text-muted-foreground">
+            Featured dishes are provisional and subject to confirmation. Please contact
+            the restaurant for the current menu.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="card reveal p-7 transition hover:-translate-y-1 hover:shadow-soft">
+            <span class="text-[10px] font-bold tracking-[.18em] text-primary uppercase">Main</span>
+            <h3 class="mt-4 font-display text-3xl">Steak Frites</h3>
+            <p class="mt-3 text-sm leading-7 text-muted-foreground">A bistro classic presented as a provisional featured dish.</p>
+          </article>
+
+          <article class="card reveal p-7 transition hover:-translate-y-1 hover:shadow-soft">
+            <span class="text-[10px] font-bold tracking-[.18em] text-primary uppercase">Main</span>
+            <h3 class="mt-4 font-display text-3xl">Chicken Kiev</h3>
+            <p class="mt-3 text-sm leading-7 text-muted-foreground">A familiar comfort dish included as sample website content.</p>
+          </article>
+
+          <article class="card reveal p-7 transition hover:-translate-y-1 hover:shadow-soft">
+            <span class="text-[10px] font-bold tracking-[.18em] text-primary uppercase">Main</span>
+            <h3 class="mt-4 font-display text-3xl">Beef Stroganoff</h3>
+            <p class="mt-3 text-sm leading-7 text-muted-foreground">A rich, nostalgic dish featured in public restaurant coverage.</p>
+          </article>
+
+          <article class="card reveal p-7 transition hover:-translate-y-1 hover:shadow-soft">
+            <span class="text-[10px] font-bold tracking-[.18em] text-primary uppercase">Pasta</span>
+            <h3 class="mt-4 font-display text-3xl">Carbonara</h3>
+            <p class="mt-3 text-sm leading-7 text-muted-foreground">A comforting pasta option included in the draft selection.</p>
+          </article>
+
+          <article class="card reveal p-7 transition hover:-translate-y-1 hover:shadow-soft">
+            <span class="text-[10px] font-bold tracking-[.18em] text-primary uppercase">Small Plate</span>
+            <h3 class="mt-4 font-display text-3xl">Croquetas</h3>
+            <p class="mt-3 text-sm leading-7 text-muted-foreground">A shareable small plate suitable for lunch, dinner, or drinks.</p>
+          </article>
+
+          <article class="card reveal border-primary bg-primary p-7 text-primary-foreground transition hover:-translate-y-1 hover:shadow-soft">
+            <span class="text-[10px] font-bold tracking-[.18em] text-white/60 uppercase">Small Plate</span>
+            <h3 class="mt-4 font-display text-3xl">Steak Tartare</h3>
+            <p class="mt-3 text-sm leading-7 text-white/72">A classic bistro dish included as provisional content.</p>
+          </article>
+        </div>
+
+        <div class="reveal mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border bg-card p-6 sm:flex-row sm:items-center">
+          <p class="max-w-2xl text-sm leading-7 text-muted-foreground">
+            No prices are displayed in this prototype. The live menu should use confirmed
+            names, descriptions, availability, and pricing supplied by the restaurant.
+          </p>
+          <a
+            href="mailto:reservations@harrysbistro.ph?subject=Request%20for%20Current%20Menu"
+            class="shadcn-button button-outline shrink-0"
+          >
+            Request the Current Menu
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harry's Hour -->
+    <section id="harrys-hour" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal overflow-hidden rounded-[2rem] bg-[#59603c] text-white shadow-soft">
+          <div class="grid lg:grid-cols-[1.05fr_.95fr]">
+            <div class="p-8 sm:p-12 lg:p-16">
+              <p class="text-[11px] font-bold tracking-[.22em] text-[#e6d29c] uppercase">Provisional feature</p>
+              <h2 class="mt-5 font-display text-5xl leading-none sm:text-6xl">Harry’s Hour</h2>
+              <p class="mt-7 max-w-xl text-base leading-8 text-white/75">
+                A relaxed window for cocktails, small plates, and an easy pause before dinner.
+              </p>
+
+              <div class="mt-10 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-xl border border-white/12 bg-white/7 p-5">
+                  <i data-lucide="martini" class="h-5 w-5 text-[#e6d29c]"></i>
+                  <p class="mt-4 font-semibold">Drinks</p>
+                </div>
+                <div class="rounded-xl border border-white/12 bg-white/7 p-5">
+                  <i data-lucide="utensils-crossed" class="h-5 w-5 text-[#e6d29c]"></i>
+                  <p class="mt-4 font-semibold">Small plates</p>
+                </div>
+                <div class="rounded-xl border border-white/12 bg-white/7 p-5">
+                  <i data-lucide="briefcase-business" class="h-5 w-5 text-[#e6d29c]"></i>
+                  <p class="mt-4 font-semibold">After-work gatherings</p>
+                </div>
+              </div>
+
+              <p class="mt-8 text-xs leading-6 text-white/55">
+                Schedule, inclusions, and availability are subject to confirmation.
+                No promotional price or schedule is implied.
+              </p>
+            </div>
+
+            <div
+              class="min-h-[420px] bg-cover bg-center"
+              style="background-image:
+                linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.12)),
+                url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=86');"
+              role="img"
+              aria-label="Cocktail and small plates placeholder"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private dining -->
+    <section id="private-dining" class="bg-[#2f2523] py-24 text-white sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div class="reveal">
+          <p class="text-[11px] font-bold tracking-[.22em] text-[#d4b66e] uppercase">Private dining</p>
+          <h2 class="mt-5 font-display text-5xl leading-none sm:text-6xl">
+            Gather around one table.
+          </h2>
+          <p class="mt-7 max-w-xl text-base leading-8 text-white/72">
+            For intimate celebrations, business dinners, and private gatherings,
+            contact the team to discuss availability and arrangements.
+          </p>
+
+          <div class="mt-8 rounded-xl border border-white/12 bg-white/6 p-5 text-sm leading-7 text-white/68">
+            Private dining space for approximately 14 guests. Capacity is based on
+            public information and must be confirmed directly with the restaurant.
+          </div>
+
+          <a
+            href="mailto:reservations@harrysbistro.ph?subject=Private%20Dining%20Inquiry%20%E2%80%94%20Harry%E2%80%99s%20Bistro"
+            class="shadcn-button mt-8 bg-[#eadbb8] text-[#302220] hover:bg-white"
+          >
+            Inquire About Private Dining
+          </a>
+        </div>
+
+        <div class="reveal overflow-hidden rounded-[1.8rem] border border-white/10 shadow-soft">
+          <img
+            src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1300&q=86"
+            alt="Private dining room placeholder"
+            class="min-h-[480px] w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="section-kicker">Gallery</p>
+          <h2 class="mt-5 font-display text-5xl leading-none sm:text-6xl">
+            A glimpse of the bistro experience.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid auto-rows-[240px] gap-5 md:grid-cols-12 md:auto-rows-[290px]">
+          <figure class="reveal group relative overflow-hidden rounded-[1.4rem] md:col-span-7 md:row-span-2">
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1500&q=86" alt="Dining room placeholder" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-sm font-semibold text-white">Dining room</figcaption>
+          </figure>
+
+          <figure class="reveal group relative overflow-hidden rounded-[1.4rem] md:col-span-5">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=86" alt="Plated dish placeholder" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-sm font-semibold text-white">Plated dish</figcaption>
+          </figure>
+
+          <figure class="reveal group relative overflow-hidden rounded-[1.4rem] md:col-span-5">
+            <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1200&q=86" alt="Cocktail placeholder" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-sm font-semibold text-white">Cocktail</figcaption>
+          </figure>
+
+          <figure class="reveal group relative overflow-hidden rounded-[1.4rem] md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=86" alt="Table setting placeholder" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-sm font-semibold text-white">Table setting</figcaption>
+          </figure>
+
+          <figure class="reveal group relative overflow-hidden rounded-[1.4rem] md:col-span-4">
+            <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=1100&q=86" alt="Private dining placeholder" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-sm font-semibold text-white">Private dining</figcaption>
+          </figure>
+
+          <figure class="reveal flex items-end rounded-[1.4rem] border bg-card p-7 md:col-span-4">
+            <div>
+              <p class="text-[10px] font-bold tracking-[.18em] text-primary uppercase">Image note</p>
+              <p class="mt-4 font-display text-3xl leading-none">Replace all placeholders with approved Harry’s Bistro photography.</p>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section id="visit" class="bg-[#eee7dc] py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr]">
+        <div class="reveal">
+          <p class="section-kicker">Visit Harry’s</p>
+          <h2 class="mt-5 font-display text-5xl leading-none sm:text-6xl">
+            Lunch, dinner, and drinks in Legazpi Village.
+          </h2>
+
+          <div class="mt-10 grid gap-7">
+            <div>
+              <p class="text-[10px] font-bold tracking-[.18em] text-muted-foreground uppercase">Address</p>
+              <p class="mt-3 text-lg leading-8">160 Bolaños Street, Legazpi Village, Makati City</p>
+            </div>
+
+            <div class="grid gap-7 sm:grid-cols-2">
+              <div>
+                <p class="text-[10px] font-bold tracking-[.18em] text-muted-foreground uppercase">Phone</p>
+                <a href="tel:+639624200449" class="mt-3 block font-semibold hover:underline">+63 962 420 0449</a>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold tracking-[.18em] text-muted-foreground uppercase">Email</p>
+                <a href="mailto:reservations@harrysbistro.ph" class="mt-3 block font-semibold hover:underline">reservations@harrysbistro.ph</a>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[10px] font-bold tracking-[.18em] text-muted-foreground uppercase">Hours</p>
+              <div class="mt-3 grid gap-1 text-sm leading-7">
+                <p><strong>Monday–Saturday:</strong> 11:00 AM–3:00 PM</p>
+                <p class="pl-[9.7rem]">5:00 PM–11:00 PM</p>
+                <p><strong>Sunday:</strong> Closed</p>
+              </div>
+              <p class="mt-3 text-xs text-muted-foreground">Operating hours are subject to confirmation.</p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <a href="tel:+639624200449" class="shadcn-button button-primary">Call the Bistro</a>
+              <a href="mailto:reservations@harrysbistro.ph" class="shadcn-button button-outline">Email Reservations</a>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=160%20Bola%C3%B1os%20Street%20Legazpi%20Village%20Makati%20City"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shadcn-button button-outline"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal rounded-[1.8rem] border bg-[#d8cdbb] p-8 shadow-soft sm:p-10">
+          <div class="flex h-full min-h-[480px] flex-col justify-between">
+            <div>
+              <div class="grid h-12 w-12 place-items-center rounded-xl bg-primary text-primary-foreground">
+                <i data-lucide="map-pin" class="h-5 w-5"></i>
+              </div>
+              <p class="mt-8 font-display text-4xl leading-none">Map placeholder</p>
+              <p class="mt-4 max-w-md text-sm leading-7 text-[#574b3f]">
+                Replace this panel with an approved embedded map or verified Google Maps link
+                after the business confirms the precise listing.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#7f6d58]/20 bg-white/35 p-5">
+              <p class="text-xs font-bold tracking-[.15em] text-[#5d4f42] uppercase">Postal code note</p>
+              <p class="mt-3 text-sm leading-7 text-[#574b3f]">
+                The prototype intentionally omits the postal code because public references differ.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation -->
+    <section id="reservation" class="py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
+        <div class="reveal">
+          <p class="section-kicker">Reservation inquiry</p>
+          <h2 class="mt-5 font-display text-5xl leading-none sm:text-6xl">
+            Plan your next table at Harry’s.
+          </h2>
+          <p class="mt-7 text-base leading-8 text-muted-foreground">
+            This form is for presentation only and does not connect to a live reservation system.
+            Reservations are not confirmed until acknowledged directly by the restaurant.
+          </p>
+
+          <div class="mt-8 rounded-xl border bg-muted p-5 text-sm leading-7 text-muted-foreground">
+            Call <a class="font-semibold text-foreground hover:underline" href="tel:+639624200449">+63 962 420 0449</a>
+            or email
+            <a class="font-semibold text-foreground hover:underline" href="mailto:reservations@harrysbistro.ph">reservations@harrysbistro.ph</a>
+            to confirm a booking.
+          </div>
+        </div>
+
+        <form id="reservationForm" class="card reveal grid gap-5 p-6 shadow-soft sm:p-8" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label class="label" for="fullName">Full name</label>
+              <input class="input" id="fullName" name="fullName" type="text" required />
+            </div>
+            <div>
+              <label class="label" for="email">Email address</label>
+              <input class="input" id="email" name="email" type="email" required />
+            </div>
+            <div>
+              <label class="label" for="mobile">Mobile number</label>
+              <input class="input" id="mobile" name="mobile" type="tel" required />
+            </div>
+            <div>
+              <label class="label" for="guests">Number of guests</label>
+              <input class="input" id="guests" name="guests" type="number" min="1" max="30" required />
+            </div>
+            <div>
+              <label class="label" for="date">Preferred date</label>
+              <input class="input" id="date" name="date" type="date" required />
+            </div>
+            <div>
+              <label class="label" for="time">Preferred time</label>
+              <input class="input" id="time" name="time" type="time" required />
+            </div>
+          </div>
+
+          <div>
+            <label class="label" for="occasion">Occasion</label>
+            <select class="input" id="occasion" name="occasion">
+              <option value="">Select an occasion</option>
+              <option>Casual dining</option>
+              <option>Birthday</option>
+              <option>Business dinner</option>
+              <option>Anniversary</option>
+              <option>Private dining inquiry</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="label" for="message">Message</label>
+            <textarea class="input min-h-32 resize-y" id="message" name="message" placeholder="Share any details or requests."></textarea>
+          </div>
+
+          <div id="formError" class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+            Please complete all required fields with valid information.
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <button type="submit" class="shadcn-button button-primary">
+              Submit Prototype Inquiry
+            </button>
+            <a
+              href="mailto:reservations@harrysbistro.ph?subject=Reservation%20Inquiry%20%E2%80%94%20Harry%E2%80%99s%20Bistro"
+              class="shadcn-button button-outline"
+            >
+              Email Instead
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#2f2523] px-5 py-12 text-white sm:px-8">
+    <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-end">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="./assets/harrys-bistro-logo.png" alt="Harry’s Bistro logo" class="h-14 w-14 rounded-full bg-white object-cover" />
+          <div>
+            <p class="font-display text-2xl">Harry’s Bistro</p>
+            <p class="mt-1 text-[10px] font-bold tracking-[.22em] text-white/55 uppercase">Classic comfort, thoughtfully served.</p>
+          </div>
+        </div>
+
+        <div class="mt-7 grid gap-2 text-sm text-white/65">
+          <p>160 Bolaños Street, Legazpi Village, Makati City</p>
+          <p><a href="tel:+639624200449" class="hover:text-white">+63 962 420 0449</a></p>
+          <p><a href="mailto:reservations@harrysbistro.ph" class="hover:text-white">reservations@harrysbistro.ph</a></p>
+          <p>Instagram: @harrysbistro.ph · Facebook: Harry’s Bistro</p>
+        </div>
+
+        <p class="mt-6 max-w-3xl text-xs leading-6 text-white/45">
+          Business details, operating hours, featured dishes, promotions, private dining capacity,
+          and reservation information must be verified with Harry’s Bistro before publication.
+          This is a private sales prototype and is not the official website.
+        </p>
+      </div>
+
+      <div class="text-left text-xs text-white/45 md:text-right">
+        <p>© <span id="year"></span> Harry’s Bistro concept.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="prototypeDialog" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border bg-card p-0 shadow-soft">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="section-kicker">Prototype notice</p>
+          <h2 class="mt-3 font-display text-3xl">Inquiry not submitted</h2>
+        </div>
+        <button id="closeDialog" class="grid h-10 w-10 place-items-center rounded-lg border hover:bg-muted" aria-label="Close dialog">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <p class="mt-5 text-sm leading-7 text-muted-foreground">
+        This prototype does not submit live reservations. Please contact Harry’s Bistro
+        directly to confirm your booking.
+      </p>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        <a href="tel:+639624200449" class="shadcn-button button-primary">Call the Bistro</a>
+        <a href="mailto:reservations@harrysbistro.ph" class="shadcn-button button-outline">Email Reservations</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    lucide.createIcons();
+
+    const menuButton = document.getElementById("menuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuButton.addEventListener("click", () => {
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+    const form = document.getElementById("reservationForm");
+    const errorBox = document.getElementById("formError");
+    const dialog = document.getElementById("prototypeDialog");
+    const closeDialog = document.getElementById("closeDialog");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        errorBox.classList.remove("hidden");
+        form.reportValidity();
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+      dialog.showModal();
+    });
+
+    closeDialog.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", (event) => {
+      const box = dialog.getBoundingClientRect();
+      const outside =
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom;
+
+      if (outside) dialog.close();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
